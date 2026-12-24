@@ -65,37 +65,36 @@ class MyThemes {
     //note: that app font size changes automatically with the system setting only if u use Theme.of(context).textTheme.
 
     final MaterialColor primarySwatch =
-        BlocProvider.of<ColorPaletteCubit>(context, listen: true)
-                .primarySwatch ??
-            color;
+        BlocProvider.of<ColorPaletteCubit>(
+          context,
+          listen: true,
+        ).primarySwatch ??
+        color;
 
     final double fontFactor =
         BlocProvider.of<FontSizeCubit>(context, listen: true).fontSizeFactor ??
-            fontSizeFactor;
+        fontSizeFactor;
 
     final ThemeData themeData = ThemeData(
+      useMaterial3: false,
       primarySwatch: primarySwatch,
       scrollbarTheme: ScrollbarThemeData(
         radius: Radius.circular(10),
         // thickness: MaterialStateProperty.all(20),
         //isAlwaysShown: true, // it cause a problem 'exception' ,tackle it later
         //thickness: MaterialStateProperty.all(8),  //default is 8
-        thumbColor: MaterialStateProperty.all(
-          primarySwatch.shade300,
-        ),
+        thumbColor: MaterialStateProperty.all(primarySwatch.shade300),
       ),
       iconTheme: IconThemeData(
         color: primarySwatch,
         // size: 24 * fontFactor,
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: Colors.white54,
         margin: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       textSelectionTheme: TextSelectionThemeData(
@@ -104,8 +103,6 @@ class MyThemes {
       ),
       appBarTheme: AppBarTheme(
         //ToDo : Note, without next line theme will not provided !!!
-        backwardsCompatibility: false,
-        textTheme: Theme.of(context).textTheme,
         //ToDo : for white icons in status bar use ==>
         systemOverlayStyle: SystemUiOverlayStyle.light,
       ),
@@ -115,17 +112,13 @@ class MyThemes {
       // ),
 
       //ToDo: note the trick and the bug with color scheme :(
-      textTheme: Theme.of(context).textTheme.apply(
-            fontSizeFactor: fontFactor,
-            fontSizeDelta: 0,
-          ),
+      textTheme: Theme.of(context).textTheme
+          .apply(fontSizeFactor: fontFactor, fontSizeDelta: 0),
       //
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ButtonStyle(
           shape: MaterialStateProperty.all(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18.0),
-            ),
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.0)),
           ),
         ),
       ),
@@ -145,9 +138,10 @@ class MyThemes {
 
     final double fontFactor =
         BlocProvider.of<FontSizeCubit>(context, listen: true).fontSizeFactor ??
-            fontSizeFactor;
+        fontSizeFactor;
 
     final ThemeData themeData = ThemeData(
+      useMaterial3: false,
       primarySwatch: primarySwatch,
       primaryColorLight: Colors.grey[700],
       //accentColor: Colors.tealAccent,
@@ -156,21 +150,17 @@ class MyThemes {
         //color: primarySwatch,
         color: Colors.white70,
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         margin: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
 
-      dialogTheme: DialogTheme(
+      dialogTheme: DialogThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
 
       appBarTheme: AppBarTheme(
         //ToDo : Note, without next line theme will not provided !!!
-        backwardsCompatibility: false,
-        textTheme: Theme.of(context).textTheme,
         // color: Color.fromARGB(255, 34, 34, 34), //default appBar color
       ),
 
@@ -180,21 +170,18 @@ class MyThemes {
       ),
 
       //ToDo: note the trick and the bug with color scheme :(
-
       textTheme: Theme.of(context).textTheme.apply(
-            fontSizeFactor: fontFactor,
-            fontSizeDelta: 0,
-            //the solution is by using ==>
-            bodyColor: Colors.white,
-            displayColor: Colors.white54,
-          ),
+        fontSizeFactor: fontFactor,
+        fontSizeDelta: 0,
+        //the solution is by using ==>
+        bodyColor: Colors.white,
+        displayColor: Colors.white54,
+      ),
       //
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ButtonStyle(
           shape: MaterialStateProperty.all(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18.0),
-            ),
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(18.0)),
           ),
         ),
       ),

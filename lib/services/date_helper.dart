@@ -36,15 +36,7 @@ class DateHelper {
   }
 
   static TimeOfDay parseTime(String time) {
-    //DateFormat.jm() => 5:08 PM   <=====>  DateFormat('hh:mm a')
-    //DateFormat.Hm() => 17:08     <=====>  DateFormat('HH:mm ')
-    if (time.endsWith('M')) {
-      //that means that the time is AM or PM => 12-hour format
-      TimeOfDay timeOfDay = TimeOfDay.fromDateTime(DateFormat.jm().parse(time));
-      return timeOfDay;
-    }
-    TimeOfDay timeOfDay = TimeOfDay.fromDateTime(DateFormat.Hm().parse(time));
-    return timeOfDay;
+    return TimeOfDay.fromDateTime(convertTimeToDate(time));
   }
 
   static bool isPastDate(DateTime date) {
@@ -115,7 +107,7 @@ class DateHelper {
             newFormat == FunctionHelper.timeFormatList[2])) {
       if (isSystem24Hour) {
         TimeOfDay timeOfDay =
-            TimeOfDay.fromDateTime(DateFormat.jm().parse(time));
+            parseTime(time);
         String returnedTime = MaterialLocalizations.of(context).formatTimeOfDay(
           timeOfDay,
           alwaysUse24HourFormat: true,
@@ -130,7 +122,7 @@ class DateHelper {
             newFormat == FunctionHelper.timeFormatList[1])) {
       if (isSystem24Hour == false) {
         TimeOfDay timeOfDay =
-            TimeOfDay.fromDateTime(DateFormat.Hm().parse(time));
+            parseTime(time);
         String returnedTime = MaterialLocalizations.of(context).formatTimeOfDay(
           timeOfDay,
           alwaysUse24HourFormat: false,
@@ -140,14 +132,14 @@ class DateHelper {
       return time;
     }
     if (time.endsWith('M')) {
-      TimeOfDay timeOfDay = TimeOfDay.fromDateTime(DateFormat.jm().parse(time));
+      TimeOfDay timeOfDay = parseTime(time);
       String returnedTime = MaterialLocalizations.of(context).formatTimeOfDay(
         timeOfDay,
         alwaysUse24HourFormat: true,
       );
       return returnedTime;
     }
-    TimeOfDay timeOfDay = TimeOfDay.fromDateTime(DateFormat.Hm().parse(time));
+    TimeOfDay timeOfDay = parseTime(time);
     String returnedTime = MaterialLocalizations.of(context).formatTimeOfDay(
       timeOfDay,
       alwaysUse24HourFormat: false,
@@ -156,16 +148,12 @@ class DateHelper {
   }
 
   static DateTime convertTimeToDate(String time) {
-    //DateFormat.jm() => 5:08 PM   <=====>  DateFormat('hh:mm a')
-    //DateFormat.Hm() => 17:08     <=====>  DateFormat('HH:mm ')
-
-    if (time.endsWith('M')) {
-      //that means that the time is AM or PM => 12-hour format
-      DateTime dateTime = DateFormat.jm().parse(time);
-      return dateTime;
+    // Older tasks and MaterialLocalizations use a regular space before AM/PM.
+    final normalized = time.trim().replaceAll(RegExp(r'[\u00A0\u202F]'), ' ');
+    if (normalized.endsWith('M')) {
+      return DateFormat('h:mm a').parse(normalized);
     }
-    DateTime dateTime = DateFormat.Hm().parse(time);
-    return dateTime;
+    return DateFormat.Hm().parse(normalized);
   }
 
   static TimeOfDay convertDateToTime(DateTime date) {
@@ -736,7 +724,7 @@ class DateHelper {
   }) {
     TextStyle style = TextStyle(
       fontSize: FontHelper.bodyText2Default(context).fontSize,
-      color: Theme.of(context).accentColor,
+      color: Theme.of(context).colorScheme.secondary,
     );
     if (isPreviousTask) {
       style = FontHelper.errorBodyText2Default(context);

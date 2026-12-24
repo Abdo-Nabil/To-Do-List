@@ -24,7 +24,9 @@ class NotificationHelper {
     //
     await FlutterLocalNotificationsPlugin().initialize(
       initializationSettings,
-      onSelectNotification: selectNotification,
+      onDidReceiveNotificationResponse: (response) {
+        selectNotification(response.payload);
+      },
     );
   }
 
@@ -85,13 +87,23 @@ class NotificationHelper {
     const NotificationDetails platformChannelSpecifics = NotificationDetails(
       android: androidPlatformChannelSpecifics,
     );
+    final notifications = FlutterLocalNotificationsPlugin();
+    final android = notifications.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (android != null && await android.areNotificationsEnabled() == false) {
+      await android.requestNotificationsPermission();
+    }
+    final scheduleMode = await android?.canScheduleExactNotifications() == true
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+
     final DateTime scheduledDate = DateHelper.combineDateAndTime(
       date: date,
       time: time,
       dateParseFormat: k_dateFormat,
     );
     // print('**********************${tz.local}');
-    await FlutterLocalNotificationsPlugin().zonedSchedule(
+    await notifications.zonedSchedule(
       notificationId,
       title,
       time,
@@ -99,7 +111,7 @@ class NotificationHelper {
       platformChannelSpecifics,
       uiLocalNotificationDateInterpretation:
           UILocalNotificationDateInterpretation.absoluteTime,
-      androidAllowWhileIdle: true,
+      androidScheduleMode: scheduleMode,
       payload: payLoad,
     );
 
