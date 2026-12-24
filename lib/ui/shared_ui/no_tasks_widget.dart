@@ -77,7 +77,7 @@ class _NoTasksWidgetState extends State<NoTasksWidget>
                             text: widget.boldText,
                             style: TextStyle(
                               fontSize: FontHelper.headline6(context).fontSize,
-                              color: Theme.of(context).accentColor,
+                              color: Theme.of(context).colorScheme.secondary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),

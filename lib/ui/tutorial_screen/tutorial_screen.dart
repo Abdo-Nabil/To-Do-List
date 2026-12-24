@@ -33,7 +33,7 @@ class TutorialScreen extends StatelessWidget {
         right: 8,
         left: 8,
       ),
-      descriptionPadding: EdgeInsets.only(
+      bodyPadding: EdgeInsets.only(
         top: phoneHeight * 0.05,
         right: 8,
         left: 8,
@@ -42,11 +42,10 @@ class TutorialScreen extends StatelessWidget {
     //
     return Scaffold(
       body: IntroductionScreen(
-        isBottomSafeArea: true,
-        isTopSafeArea: true,
-        doneColor: Colors.blue,
-        skipColor: Colors.blue,
-        nextColor: Colors.blue,
+        safeAreaList: const [false, false, true, true],
+        doneStyle: TextButton.styleFrom(foregroundColor: Colors.blue),
+        skipStyle: TextButton.styleFrom(foregroundColor: Colors.blue),
+        nextStyle: TextButton.styleFrom(foregroundColor: Colors.blue),
         showDoneButton: true,
         done: Text(
           'Done',

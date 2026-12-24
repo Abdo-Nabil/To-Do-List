@@ -153,7 +153,7 @@ class _NewTaskScreenState extends State<NewTaskScreen> {
           ),
           //
           body: Scrollbar(
-            isAlwaysShown: true,
+            thumbVisibility: true,
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [

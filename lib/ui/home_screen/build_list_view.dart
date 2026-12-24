@@ -24,9 +24,9 @@ class BuildListView extends StatelessWidget {
     int weekStartingDay =
         BlocProvider.of<WeekStartingDayCubit>(context).weekStartingDay;
 
-    Color unFinishedTasksTitleColor = Theme.of(context).errorColor;
+    Color unFinishedTasksTitleColor = Theme.of(context).colorScheme.error;
     Color noDateTasksTitleColor = Theme.of(context).hintColor;
-    Color otherTasksTitleColor = Theme.of(context).accentColor;
+    Color otherTasksTitleColor = Theme.of(context).colorScheme.secondary;
     //
     List getOverdueTasks({
       required List tasks,

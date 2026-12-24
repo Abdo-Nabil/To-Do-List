@@ -198,7 +198,7 @@ class _CategoryCardState extends State<CategoryCard> {
                         IconButton(
                           icon: const Icon(Icons.delete),
                           tooltip: 'Delete',
-                          color: Theme.of(context).errorColor,
+                          color: Theme.of(context).colorScheme.error,
                           onPressed: () async {
                             await onDelete();
                           },

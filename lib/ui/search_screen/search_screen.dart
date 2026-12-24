@@ -74,7 +74,7 @@ class SearchScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: FontHelper.headline6(context).fontSize,
                               fontWeight: FontWeight.w700,
-                              color: themeContext.accentColor,
+                              color: themeContext.colorScheme.secondary,
                             ),
                             children: <TextSpan>[
                               TextSpan(

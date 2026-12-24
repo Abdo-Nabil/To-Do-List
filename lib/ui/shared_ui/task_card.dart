@@ -71,7 +71,7 @@ class TaskCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(24),
                 side: BorderSide(
                   width: 2,
-                  color: Theme.of(context).accentColor,
+                  color: Theme.of(context).colorScheme.secondary,
                   style: task.isSelected ? BorderStyle.solid : BorderStyle.none,
                 ),
               ),

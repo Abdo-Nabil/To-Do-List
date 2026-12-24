@@ -51,7 +51,7 @@ class _StartupCategoryState extends State<StartupCategory> {
                       content: Container(
                         height: MediaQuery.of(context).size.height * 0.3,
                         child: Scrollbar(
-                          isAlwaysShown: true,
+                          thumbVisibility: true,
                           child: SingleChildScrollView(
                             child: Column(
                               children: [

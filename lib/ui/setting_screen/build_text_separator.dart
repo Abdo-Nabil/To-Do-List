@@ -14,7 +14,7 @@ class BuildTextSeparator extends StatelessWidget {
       style: TextStyle(
         fontSize: FontHelper.subtitle1Bold(context).fontSize,
         fontWeight: FontHelper.subtitle1Bold(context).fontWeight,
-        color: themeContext.accentColor,
+        color: themeContext.colorScheme.secondary,
       ),
     );
   }

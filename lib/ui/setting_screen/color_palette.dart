@@ -55,7 +55,7 @@ class _ColorPaletteState extends State<ColorPalette> {
                     //   child: Text('"Colors only work on light mode"'),
                     // ),
                     content: Scrollbar(
-                      isAlwaysShown: true,
+                      thumbVisibility: true,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: BlockPicker(

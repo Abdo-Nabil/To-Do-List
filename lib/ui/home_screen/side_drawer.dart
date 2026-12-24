@@ -105,7 +105,7 @@ class _SideDrawerState extends State<SideDrawer> {
             Expanded(
               child: Scrollbar(
                 controller: _scrollController,
-                isAlwaysShown: true,
+                thumbVisibility: true,
                 child: ListView(
                   controller: _scrollController,
                   padding: EdgeInsets.zero,

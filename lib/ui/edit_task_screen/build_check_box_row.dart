@@ -54,7 +54,7 @@ class _BuildCheckBoxRowState extends State<BuildCheckBoxRow> {
               style: TextStyle(
                 fontSize: FontHelper.subtitle1W500(context).fontSize,
                 fontWeight: FontHelper.subtitle1W500(context).fontWeight,
-                color: themeContext.accentColor,
+                color: themeContext.colorScheme.secondary,
               ),
             ),
             value: true,

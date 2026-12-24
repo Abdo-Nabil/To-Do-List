@@ -21,7 +21,7 @@ class BuildListTileWithIcon extends StatelessWidget {
         title: Text(text),
         trailing: Icon(
           icon,
-          color: Theme.of(context).accentColor,
+          color: Theme.of(context).colorScheme.secondary,
         ),
       ),
     );

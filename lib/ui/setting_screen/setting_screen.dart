@@ -26,7 +26,7 @@ class SettingScreen extends StatelessWidget {
         title: Text('Setting'),
       ),
       body: Scrollbar(
-        isAlwaysShown: true,
+        thumbVisibility: true,
         child: ListView(
           children: [
             Padding(

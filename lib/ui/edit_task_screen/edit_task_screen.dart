@@ -206,7 +206,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
           ),
           //
           body: Scrollbar(
-            isAlwaysShown: true,
+            thumbVisibility: true,
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               children: [
