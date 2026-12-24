@@ -51,15 +51,24 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
   //
   List<CategoryModel> categoryList = [];
   late String dropDownButtonValue;
-  late TaskModel task;
+  late final TaskModel task;
+  bool _taskInitialized = false;
 
   @override
-  Future<void> didChangeDependencies() async {
-    print('************** didChangeDependencies called **************');
-    task = ModalRoute.of(context)!.settings.arguments as TaskModel;
-    await BlocProvider.of<CategoryCubit>(context, listen: false)
-        .selectCategory(task.category);
+  void didChangeDependencies() {
     super.didChangeDependencies();
+    if (_taskInitialized) return;
+
+    task = ModalRoute.of(context)!.settings.arguments as TaskModel;
+    taskTitleController.text = task.title;
+    taskDetailsController.text = task.details;
+    timeController.text = task.time;
+    dateController.text = task.date;
+    dropDownButtonValue = task.category;
+    _taskInitialized = true;
+
+    BlocProvider.of<CategoryCubit>(context, listen: false)
+        .selectCategory(task.category);
   }
 
   @override
@@ -80,12 +89,6 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
 
     final homeScreenPreviousState =
         BlocProvider.of<HomeScreenCubit>(context, listen: false).state;
-    //
-    taskTitleController.text = task.title;
-    taskDetailsController.text = task.details;
-    timeController.text = task.time;
-    dateController.text = task.date;
-    dropDownButtonValue = task.category;
     //
     return WillPopScope(
       onWillPop: () async {
